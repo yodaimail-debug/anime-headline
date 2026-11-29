@@ -484,6 +484,16 @@ function render(){
 /* 画面の固定文言 */
 document.title = T.title;
 $("#logoText").innerHTML = T.logo;
+/* ロゴが右のボタンとぶつかるときは、切らずに文字を小さくして全部見せる */
+function fitLogo(){
+  const b=$("#logoText"); if(!b) return;
+  b.style.fontSize=""; let fs=parseFloat(getComputedStyle(b).fontSize);
+  while(b.scrollWidth>b.clientWidth+0.5 && fs>10){ fs-=0.5; b.style.fontSize=fs+"px"; }
+}
+fitLogo();
+window.addEventListener("resize",fitLogo);
+window.addEventListener("load",fitLogo);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitLogo);
 $("#tabs").setAttribute("aria-label", T.genre);
 $("#listBtn").setAttribute("aria-label", T.list);
 $("#prevBtn").setAttribute("aria-label", T.prev);
