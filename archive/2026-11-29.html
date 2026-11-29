@@ -179,17 +179,25 @@ button.date::after{content:" ▾"}
 /* ホーム画面に追加 */
 .app{display:grid;place-items:center}
 .app svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@media (display-mode:standalone){.app{display:none}}
+@media (display-mode:standalone){.app,.appcta{display:none}}
+.standalone .appcta{display:none}
+.appcta{width:100%;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;text-align:left;background:var(--yellow);border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);margin-top:14px}
+.appcta .ai{width:40px;height:40px;border-radius:11px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+.appcta .ai svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.appcta b{display:block;font-size:14.5px;font-weight:800;line-height:1.4}
+.appcta small{display:block;font-size:11.5px;font-weight:700;color:var(--ink);opacity:.75;line-height:1.5;margin-top:2px}
+.appcta.top{margin:0 0 18px}
+.appcta .go{font-family:var(--num);font-size:16px}
 /* 言語切り替え */
 .lang{font-family:var(--num);font-size:10.5px;letter-spacing:.02em}
 .langnote{margin:0 0 2px;font-size:11.5px;font-weight:700;color:var(--sub);text-align:center}
 html[lang="en"] .jp{word-break:normal;overflow-wrap:break-word;line-break:auto;hyphens:auto}
-/* ボタンが5つ並ぶので、狭い画面ではロゴとボタンを少し詰める */
+/* ボタンが4つ並ぶので、狭い画面ではロゴとボタンを少し詰める */
 .logo b{overflow:hidden;text-overflow:clip}
 @media (max-width:430px){
   .mast{padding-left:12px;padding-right:12px}
   .logo{gap:7px}
-  .logo b{font-size:13.5px}
+  .logo b{font-size:15px}
   .right{gap:5px}
   .date{font-size:11.5px;padding:5px 9px}
   button.date::after{content:""}
@@ -198,8 +206,10 @@ html[lang="en"] .jp{word-break:normal;overflow-wrap:break-word;line-break:auto;h
   #gou .wd{display:none}
 }
 @media (max-width:380px){
+  .logo b{font-size:14px}
+}
+@media (max-width:360px){
   .mark{display:none}
-  .logo b{font-size:13px}
 }
 @media (max-width:350px){
   .logo b{font-size:11.5px}
@@ -226,7 +236,7 @@ html[lang="en"] .jp{word-break:normal;overflow-wrap:break-word;line-break:auto;h
 <header>
   <div class="mast">
     <div class="logo"><span class="mark" aria-hidden="true"></span><b id="logoText">アニメ業界<span>ヘッドライン</span></b></div>
-    <div class="right"><button class="date" id="gou" aria-label="バックナンバーを開く"></button><button class="help lang" id="langBtn" aria-label="English">EN</button><button class="help app" id="appBtn" aria-label="ホーム画面に追加"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></button><button class="help" id="howBtn" aria-label="この号の作り方">?</button></div>
+    <div class="right"><button class="date" id="gou" aria-label="バックナンバーを開く"></button><button class="help lang" id="langBtn" aria-label="English">EN</button><button class="help" id="howBtn" aria-label="この号の作り方">?</button></div>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
   <nav class="chips" id="tabs" aria-label="ジャンル"></nav>
@@ -284,7 +294,7 @@ const T = EN ? {
   noBack:"No back issues yet. Each morning's issue is kept here for 7 days.",
   jaOnly:"This issue is available in Japanese only.",
   langBtn:"JA", langLabel:"日本語で読む",
-  appBtn:"Add to Home Screen", appTitle:"Add to Home Screen", appGo:"Add to Home Screen", added:"Added to your Home Screen",
+  appBtn:"Add to Home Screen", appCta:"Open each morning from an icon, like an app", appTitle:"Add to Home Screen", appGo:"Add to Home Screen", added:"Added to your Home Screen",
   appLead:"Open it like an app, full screen, from an icon on your Home Screen. Issues you have opened stay readable even with a weak signal.",
   appIOS:["Tap the Share button (□ with ↑) at the bottom of the screen (top right on iPad)","Scroll down and tap “Add to Home Screen”","Tap “Add” at the top right"],
   appOther:["Open the browser menu (︙ or …)","Tap “Add to Home screen” or “Install app”","Confirm with “Add” (or “Install”)"],
@@ -304,7 +314,7 @@ const T = EN ? {
   noBack:"まだ読める過去の号がありません。公開ページでは、毎朝の号がここに7日分たまっていきます。",
   jaOnly:"",
   langBtn:"EN", langLabel:"Read in English",
-  appBtn:"ホーム画面に追加", appTitle:"ホーム画面に追加", appGo:"ホーム画面に追加する", added:"ホーム画面に追加しました",
+  appBtn:"ホーム画面に追加", appCta:"毎朝アイコンからすぐ開けます", appTitle:"ホーム画面に追加", appGo:"ホーム画面に追加する", added:"ホーム画面に追加しました",
   appLead:"アプリのように、ホーム画面のアイコンから全画面で開けます。一度開いた号は、電波が弱い所でも読めます。",
   appIOS:["画面下（iPadは右上）の共有ボタン（□に↑）を押す","メニューを下にスクロールして「ホーム画面に追加」を押す","右上の「追加」を押す"],
   appOther:["ブラウザのメニュー（︙ や … のボタン）を開く","「ホーム画面に追加」または「アプリをインストール」を押す","確認が出たら「追加」（または「インストール」）を押す"],
@@ -458,7 +468,7 @@ function render(){
     <div class="sheet">
       <div class="slate"><span class="cut">END</span><span class="cat">${T.end}</span></div>
       <div class="pages">
-        <section class="page"><div class="inner"><p class="h3">${T.lineup}</p>
+        <section class="page"><div class="inner"><button class="appcta top" data-app><span class="ai"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span><span><b>${T.appTitle}</b><small>${T.appCta}</small></span><span class="go">›</span></button><p class="h3">${T.lineup}</p>
           <ul class="lineup">${VIEW.map((it,i)=>`<li><button data-go="n${pad(i+1)}" style="--c:var(${CATS[it.cat][1]})"><span>CUT ${pad(i+1)}</span><span class="jp">${phraseText(plain(it.title))}</span></button></li>`).join("")}</ul>
           <button class="hint" data-flip>${T.flipEnd}</button>
         </div></section>
@@ -480,7 +490,6 @@ $("#prevBtn").setAttribute("aria-label", T.prev);
 $("#dclose").setAttribute("aria-label", T.close);
 $("#howBtn").setAttribute("aria-label", T.how);
 $("#gou").setAttribute("aria-label", T.gouLabel);
-$("#appBtn").setAttribute("aria-label", T.appBtn);
 $("#langBtn").textContent = T.langBtn;
 $("#langBtn").setAttribute("aria-label", T.langLabel);
 $("#nextLabel").textContent = T.next;
@@ -601,8 +610,9 @@ let installEvt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
 window.addEventListener("appinstalled", () => { installEvt = null; closeDrawer(); toast(T.added); });
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-if (navigator.standalone === true) $("#appBtn").style.display = "none";
-$("#appBtn").addEventListener("click", () => {
+if (navigator.standalone === true) document.documentElement.classList.add("standalone");
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-app]")) return;
   const go = installEvt ? `<button class="installgo" id="installGo">${T.appGo}</button>` : "";
   const steps = `<ol class="addsteps">${(isIOS?T.appIOS:T.appOther).map(x=>`<li>${x}</li>`).join("")}</ol>`;
   const other = `<p class="dnote">${isIOS?T.appIOSNote:T.appOtherNote}</p>`;
