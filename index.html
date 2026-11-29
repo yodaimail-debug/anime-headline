@@ -222,6 +222,21 @@ html[lang="en"] .jp{word-break:normal;overflow-wrap:break-word;line-break:auto;h
 .installgo{width:100%;height:46px;border-radius:99px;background:var(--yellow);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:15px}
 
 /* パソコンではスマホ1台分の幅で中央に表示 */
+/* ヘッダー：右のボタンは縮めず、ロゴが残りの幅を使う（入らないときは fitLogo が文字を小さくする） */
+.logo{flex:1 1 auto}
+.logo b{flex:1 1 auto;min-width:0;display:block}
+.right{flex:0 0 auto}
+/* パソコンでもスマホ1台分の幅で表示するので、ヘッダーはスマホと同じ詰め方にする */
+@media (min-width:520px){
+  .mast{padding-left:12px;padding-right:12px}
+  .logo{gap:7px}
+  .logo b{font-size:15px}
+  .right{gap:4px}
+  .date{font-size:11.5px;padding:5px 9px}
+  button.date::after{content:""}
+  .help{width:28px;height:28px}
+  #gou .wd{display:none}
+}
 @media (min-width:520px){
   html{background:#d9d2c3}
   body{max-width:430px;margin:0 auto;box-shadow:0 0 0 2.5px var(--ink),0 0 40px rgba(27,31,42,.25)}
