@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アニメ業界ヘッドライン</title>
+<meta name="description" content="アニメ業界のニュースと作り手の声を、毎朝1号にまとめたヘッドライン。縦にスクロールで次のカット、横にめくると解説。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="アニメ業界ヘッドライン">
+<meta property="og:title" content="アニメ業界ヘッドライン">
+<meta property="og:description" content="アニメ業界のニュースと作り手の声を、毎朝1号にまとめたヘッドライン。">
+<meta property="og:url" content="https://yodaimail-debug.github.io/anime-headline/">
+<meta property="og:image" content="https://yodaimail-debug.github.io/anime-headline/og-top.png">
+<meta property="og:image:alt" content="アニメ業界ヘッドライン：縦スクロールで読む、アニメ業界のニュース。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アニメ業界ヘッドライン">
+<meta name="twitter:description" content="アニメ業界のニュースと作り手の声を、毎朝1号にまとめたヘッドライン。">
+<meta name="twitter:image" content="https://yodaimail-debug.github.io/anime-headline/og-top.png">
+<link rel="manifest" href="/anime-headline/manifest.webmanifest">
+<meta name="theme-color" content="#fffdf8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="業界ヘッドライン">
+<link rel="apple-touch-icon" href="/anime-headline/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/anime-headline/icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe6; --card:#fffdf8; --ink:#1b1f2a; --sub:#6a7183; --soft:#f5f7fb; --line:#e3e7ef;
+  --c-news:#2f6bff; --c-work:#ff8a1f; --c-voice:#ff3f8e; --yellow:#ffd84a;
+  --accent:var(--c-news);
+  --jp:"M PLUS Rounded 1c",system-ui,sans-serif;
+  --num:"Dela Gothic One","M PLUS Rounded 1c",system-ui,sans-serif;
+  --ink2:#1b1f2a;
+  --top:104px; --bottom:84px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;color-scheme:light}
+body{font-family:var(--jp);color:var(--ink);background-color:var(--bg);background-image:radial-gradient(rgba(27,31,42,.07) 1px,transparent 1.3px);background-size:7px 7px;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.jp{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+
+/* ===== ヘッダー ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(255,253,248,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2.5px solid var(--ink)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 6px}
+.logo{display:flex;align-items:center;gap:8px;min-width:0}
+.mark{flex:0 0 30px;height:30px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.mark::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.logo b{font-family:var(--num);font-weight:400;font-size:16px;white-space:nowrap;letter-spacing:.02em}
+.logo b span{color:var(--c-news)}
+.right{display:flex;align-items:center;gap:6px}
+.date{font-family:var(--num);font-weight:400;font-size:12px;background:var(--yellow);border:2px solid var(--ink);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.help{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--ink);font-family:var(--num)}
+/* 進行バー（カットごとの区切り） */
+.progress{display:flex;gap:3px;padding:2px 14px 8px}
+.progress i{flex:1;height:6px;border-radius:99px;background:#e6e0d2;transition:background .25s}
+.progress i.done{background:color-mix(in srgb,var(--ink) 55%,var(--line))}
+.progress i.on{background:var(--c,var(--ink))}
+.chips{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{font-size:12px;font-weight:800;white-space:nowrap;padding:4px 12px;border-radius:99px;background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.chips button i{font-style:normal;font-family:var(--num);font-weight:400;margin-left:4px;font-size:11px}
+.chips button[aria-pressed=true]{background:var(--dot,var(--ink));border-color:var(--dot,var(--ink));color:#fff}
+
+/* ===== 縦スクロール ===== */
+main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.card{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--top) + 10px) 14px calc(var(--bottom) + 6px);display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.sheet{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border:2.5px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;
+  opacity:.001;transform:translateY(18px) scale(.985);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.card.in .sheet{opacity:1;transform:none}
+
+/* カット表のような上帯 */
+.slate{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;background-color:var(--accent);background-image:radial-gradient(rgba(255,255,255,.28) 1.4px,transparent 1.8px);background-size:8px 8px;background-position:right;color:#fff;border-bottom:2.5px solid var(--ink)}
+.cut{font-family:var(--num);font-weight:400;font-size:22px;line-height:1;color:#fff;text-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+.cut big{font-size:inherit}
+.cat{font-weight:800;font-size:13px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc{margin-left:auto;font-family:var(--num);font-weight:600;font-size:12px;opacity:.9;white-space:nowrap}
+.tc::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:6px;vertical-align:1px;animation:rec 1.6s infinite}
+@keyframes rec{50%{opacity:.25}}
+
+/* 横めくり */
+.pages{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:18px 18px 16px;display:flex;flex-direction:column}
+.page::-webkit-scrollbar{display:none}
+.inner{max-width:560px;width:100%;margin:auto;display:flex;flex-direction:column;gap:14px}
+
+.area{align-self:flex-start;font-size:12px;font-weight:800;color:var(--accent);background:#fff;border:2px solid var(--accent);border-radius:99px;padding:2px 10px}
+h2{font-family:var(--num);font-weight:400;font-size:clamp(23px,6.5vw,33px);line-height:1.42;letter-spacing:.01em;text-wrap:balance}
+h2 em{font-style:normal;background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 94%,transparent 94%)}
+.lead{font-size:15.5px;line-height:1.9;color:#3a4152;font-weight:500;text-wrap:pretty}
+.src{font-size:11.5px;color:var(--sub);font-weight:700;line-height:1.6}
+.src a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.hint{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink);background:var(--yellow);border:2px solid var(--ink);border-radius:99px;padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}
+.hint::after{content:"→";font-family:var(--num);animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+
+.label{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.06em}
+.gist{background:color-mix(in srgb,var(--accent) 10%,#fff);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.85;font-weight:700}
+.steps{list-style:none;display:flex;flex-direction:column;gap:12px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li span:first-child{width:34px;height:34px;border-radius:12px;background:var(--accent);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--num);font-size:15px}
+.steps li p{font-size:15px;line-height:1.85;font-weight:500;padding-top:4px;text-wrap:pretty}
+
+/* 文字量に合わせて文字サイズを調整し、どのニュースでも見た目の密度をそろえる */
+.d-s .gist{font-size:18px}.d-s .steps li p{font-size:16.5px}.d-s .bubble{font-size:16px}.d-s .bubble b{font-size:18px}
+.d-l .gist{font-size:14.5px;line-height:1.75}.d-l .steps li p{font-size:14px;line-height:1.75}.d-l .bubble{font-size:13.5px;line-height:1.7}.d-l .bubble b{font-size:15px}
+/* コメント：チャット風 */
+.chat{display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px;align-items:flex-end}
+.msg.r{flex-direction:row-reverse}
+.av{flex:0 0 38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
+.msg.r .av{background:var(--ink)}
+.bubble{position:relative;flex:1;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:12px 14px;font-size:14.5px;line-height:1.8;font-weight:500}
+.bubble::before{content:"";position:absolute;bottom:12px;left:-9px;width:12px;height:12px;background:#fff;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.msg.r .bubble::before{left:auto;right:-9px;transform:rotate(-135deg)}
+.kind{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--accent);border-radius:99px;padding:1px 9px;margin-bottom:4px}
+.msg.r .kind{background:var(--ink)}
+.bubble b{display:block;font-weight:800;font-size:16px;line-height:1.5;margin-bottom:2px}
+.who{display:block;margin-top:6px;font-size:11.5px;font-weight:800}
+.who span{color:var(--sub);font-weight:700}
+.note{font-size:10.5px;color:var(--sub);line-height:1.7}
+
+/* シート下部：ページ点とシェア */
+.foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 12px;border-top:2px dashed rgba(27,31,42,.15)}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:99px;background:#fff;border:2px solid var(--ink);transition:width .25s,background .25s}
+.dots i.on{width:22px;background:var(--accent)}
+.share{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:99px;background:#fff;border:2px solid var(--ink);font-size:12px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+.share svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4}
+
+/* ===== 下：フローティングの操作バー ===== */
+footer{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:4px;background:var(--ink);color:#fff;border-radius:99px;padding:6px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--c-news)}
+.pill button{height:44px;min-width:44px;border-radius:99px;display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:15px}
+.pill .count{padding:0 14px;font-family:var(--num);font-weight:400;font-size:15px;white-space:nowrap}
+.pill .count small{opacity:.6;font-size:12px}
+.pill .go{background:var(--yellow);color:var(--ink);padding:0 18px;font-family:var(--jp);font-weight:800;font-size:14px;gap:6px;display:flex}
+
+/* ラインナップ・編集部より */
+.h3{font-family:var(--num);font-weight:400;font-size:20px}
+.lineup{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lineup button{width:100%;height:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;line-height:1.5}
+.lineup button span:first-child{font-family:var(--num);font-weight:400;font-size:12px;color:var(--c)}
+.rules{list-style:none;display:flex;flex-direction:column;gap:10px}
+.rules li{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.75;font-weight:500}
+.rules li b{display:block;font-weight:800;color:var(--ink);font-size:13px;margin-bottom:2px}
+
+/* 一覧シート（ラインナップ・バックナンバー） */
+.dim{position:fixed;inset:0;z-index:40;background:rgba(27,31,42,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.dim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:78dvh;display:flex;flex-direction:column;background:var(--card);border-top:2.5px solid var(--ink);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.drawer.on{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:2px dashed rgba(27,31,42,.15)}
+.dhead b{font-family:var(--num);font-weight:400;font-size:18px}
+.dclose{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:800}
+.dbody{overflow-y:auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:10px}
+.dlist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.dlist button,.dlist a{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.5;text-decoration:none}
+.dlist .n{font-family:var(--num);font-size:13px;color:var(--c,var(--ink))}
+.dlist .k{font-size:10.5px;font-weight:800;color:#fff;background:var(--c,var(--ink));border-radius:99px;padding:1px 8px;white-space:nowrap}
+.dlist .now{background:var(--yellow)}
+.dnote{font-size:11.5px;color:var(--sub);line-height:1.7}
+button.date{cursor:pointer}
+button.date::after{content:" ▾"}
+.pill .list{font-size:18px}
+.ico{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+.ico svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:calc(var(--bottom) + 18px);transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none}
+.toast.on{opacity:1}
+/* ホーム画面に追加 */
+.app{display:grid;place-items:center}
+.app svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (display-mode:standalone){.app,.appcta{display:none}}
+.standalone .appcta{display:none}
+.appcta{width:100%;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;text-align:left;background:var(--yellow);border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);margin-top:14px}
+.appcta .ai{width:40px;height:40px;border-radius:11px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+.appcta .ai svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.appcta b{display:block;font-size:14.5px;font-weight:800;line-height:1.4}
+.appcta small{display:block;font-size:11.5px;font-weight:700;color:var(--ink);opacity:.75;line-height:1.5;margin-top:2px}
+.appcta.top{margin:0 0 18px}
+.appcta .go{font-family:var(--num);font-size:16px}
+/* 言語切り替え */
+.lang{font-family:var(--num);font-size:10.5px;letter-spacing:.02em}
+.langnote{margin:0 0 2px;font-size:11.5px;font-weight:700;color:var(--sub);text-align:center}
+html[lang="en"] .jp{word-break:normal;overflow-wrap:break-word;line-break:auto;hyphens:auto}
+/* ボタンが4つ並ぶので、狭い画面ではロゴとボタンを少し詰める */
+.logo b{overflow:hidden;text-overflow:clip}
+@media (max-width:430px){
+  .mast{padding-left:12px;padding-right:12px}
+  .logo{gap:7px}
+  .logo b{font-size:15px}
+  .right{gap:5px}
+  .date{font-size:11.5px;padding:5px 9px}
+  button.date::after{content:""}
+  .help{width:28px;height:28px}
+  .right{gap:4px}
+  #gou .wd{display:none}
+}
+@media (max-width:380px){
+  .logo b{font-size:14px}
+}
+@media (max-width:360px){
+  .mark{display:none}
+}
+@media (max-width:350px){
+  .logo b{font-size:11.5px}
+  .date{font-size:10.5px;padding:4px 7px}
+}
+.dlead{font-size:13.5px;font-weight:700;line-height:1.75}
+.addsteps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:8px}
+.addsteps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.6}
+.addsteps li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--num);font-size:13px}
+.installgo{width:100%;height:46px;border-radius:99px;background:var(--yellow);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:15px}
+
+/* パソコンではスマホ1台分の幅で中央に表示 */
+/* ヘッダー：右のボタンは縮めず、ロゴが残りの幅を使う（入らないときは fitLogo が文字を小さくする） */
+.logo{flex:1 1 auto}
+.logo b{flex:1 1 auto;min-width:0;display:block}
+.right{flex:0 0 auto}
+/* パソコンでもスマホ1台分の幅で表示するので、ヘッダーはスマホと同じ詰め方にする */
+@media (min-width:520px){
+  .mast{padding-left:12px;padding-right:12px}
+  .logo{gap:7px}
+  .logo b{font-size:15px}
+  .right{gap:4px}
+  .date{font-size:11.5px;padding:5px 9px}
+  button.date::after{content:""}
+  .help{width:28px;height:28px}
+  #gou .wd{display:none}
+}
+@media (min-width:520px){
+  html{background:#d9d2c3}
+  body{max-width:430px;margin:0 auto;box-shadow:0 0 0 2.5px var(--ink),0 0 40px rgba(27,31,42,.25)}
+  header,footer,.drawer{left:calc(50% - 215px);right:calc(50% - 215px)}
+}
+@media (max-width:380px){.logo b{font-size:14.5px}.date{font-size:12px;padding:4px 9px}.page{padding:16px 14px 14px}}
+@media (max-height:720px){:root{--top:98px;--bottom:74px}h2{font-size:clamp(21px,6vw,28px)}.lead,.steps li p{font-size:14px;line-height:1.75}.gist{font-size:14.5px}.inner{gap:10px}.pill button{height:38px;min-width:38px}.bubble{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sheet{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <div class="logo"><span class="mark" aria-hidden="true"></span><b id="logoText">アニメ業界<span>ヘッドライン</span></b></div>
+    <div class="right"><button class="date" id="gou" aria-label="バックナンバーを開く"></button><button class="help lang" id="langBtn" aria-label="English">EN</button><button class="help" id="howBtn" aria-label="この号の作り方">?</button></div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <nav class="chips" id="tabs" aria-label="ジャンル"></nav>
+</header>
+
+<main id="feed"></main>
+
+<footer>
+  <div class="pill">
+    <button class="list" id="listBtn" aria-label="ラインナップを開く">☰</button>
+    <button id="prevBtn" aria-label="前のカット">▲</button>
+    <span class="count"><span id="cur">1</span><small> / <span id="tot">0</span></small></span>
+    <button class="go" id="nextBtn"><span id="nextLabel">次のカットへ</span><span id="nextIcon">▼</span></button>
+  </div>
+</footer>
+<div class="dim" id="dim"></div>
+<section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="dhead"><b id="dtitle"></b><button class="dclose" id="dclose" aria-label="閉じる">✕</button></div>
+  <div class="dbody" id="dbody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== 号データ（毎朝ここだけ差し替える） ===== */
+const ISSUE = {"date": "2026-12-22", "range": "12月17–22日の報道・投稿", "freshnessNote": "一部に12月17–19日の発表を含む", "en": {"range": "reports and posts from Dec 17–22", "freshnessNote": "Includes some announcements from Dec 17–19"}, "items": [{"cat": "news", "area": "配信", "sec": 55, "title": "Netflixのアニメ収益、<em>50億ドル<\/em>と推計", "lead": "米Parrot Analyticsは、日本のアニメが2025年にNetflixへもたらした配信収益を50.4億ドルと推計した。同社年間売上の11.1%にあたり、前年から23億ドル増えた。", "src": [["TheWrap", "https://www.thewrap.com/commentary-analysis/data-analysis/anime-is-the-5-billion-netflix-growth-engine-more-people-should-talk-about/", "12月18日"], ["Cynopsis", "https://www.cynopsis.com/cynopsis-12-21-2026-anime-makes-big-bucks-for-netflix/", "12月21日"]], "gist": "アニメがNetflixの売上の1割を占める規模になったと、調査会社が数字で示した。", "details": ["推計は日本動画協会が12月18日に刊行した『アニメ産業レポート2026』に、Parrotが912作品分のデータを提供したもの。", "調べた主要10サービスのアニメ配信収益は計81億ドルで、そのうちNetflixが62.1%を占めた。"], "dsrc": [["fourweekmba", "https://fourweekmba.com/ai-parrot-anime-was-worth-5b-to-netflix-11-of-its-revenue/"]], "voices": [{"kind": "分析・データ", "head": "増収分の37%がアニメ", "who": "Parrot Analytics", "role": "データ分析会社", "text": "アニメの上積み23億ドルは、Netflixの2025年の増収61.8億ドルの37%にあたると分析した。", "src": [["TheWrap", "https://www.thewrap.com/commentary-analysis/data-analysis/anime-is-the-5-billion-netflix-growth-engine-more-people-should-talk-about/"]]}, {"kind": "反響", "head": "コンテンツ費との比較も", "who": "FourWeekMBA", "role": "ビジネス分析メディア", "text": "Netflixの年次報告と照らすと、推計額はコンテンツ償却費164.2億ドルの約31%にあたると試算した。", "src": [["fourweekmba", "https://fourweekmba.com/ai-parrot-anime-was-worth-5b-to-netflix-11-of-its-revenue/"]]}], "en": {"area": "Streaming", "title": "Anime worth an estimated <em>$5 billion<\/em> to Netflix", "lead": "Parrot Analytics estimates Japanese anime brought Netflix $5.04 billion in streaming revenue in 2025. That is 11.1% of its annual revenue, up $2.3 billion from the year before.", "gist": "A research firm put a number on it: anime now accounts for about a tenth of Netflix's revenue.", "details": ["Parrot supplied data on 912 titles for the Association of Japanese Animations' Anime Industry Report 2026, published Dec 18.", "Across the 10 major services studied, anime streaming revenue totaled $8.1 billion, and Netflix took 62.1% of it."], "voices": [{"head": "37% of revenue growth", "who": "Parrot Analytics", "role": "Data analytics firm", "text": "It said anime's $2.3 billion gain equals 37% of Netflix's $6.18 billion revenue growth in 2025."}, {"head": "Compared with content spend", "who": "FourWeekMBA", "role": "Business analysis outlet", "text": "Checked against Netflix's annual report, it calculated the estimate equals about 31% of its $16.42 billion content amortization."}]}}, {"cat": "news", "area": "資金調達", "sec": 50, "title": "代々木アニメーション学院のグループ、<em>127億円<\/em>調達", "lead": "代々木アニメーション学院などを傘下に持つYoyogi Animation Groupが12月21日、シリーズCで約127億円を調達したと発表した。M&Aや人材育成に充てる。", "src": [["創業手帳", "https://sogyotecho.jp/news/20261221yoani/", "12月21日"], ["PROJECT DESIGN", "https://www.projectdesign.jp/articles/news/e4ead853-6603-4581-8cae-0de4b6cbfa83", "12月21日"]], "gist": "教育からIP開発、ライブ制作までを1社で手がけるグループが大型の資金を集めた。", "details": ["リード投資家は未来創生4号ファンドで、国内外の機関投資家や事業会社など計18社が参加した。", "グループは2026年3月、代々木アニメーション学院、VOISING、ウタイテ、ASOBI GODの4社統合で発足した。"], "dsrc": [["トレマガ", "https://news.toremaga.com/economy/bussiness/4420153.html"]], "voices": [{"kind": "当事者の声", "head": "出資側も発表", "who": "ANT Innovations", "role": "参加した投資会社", "text": "12月21日付で投資実行を公表し、グループの発表文を自社サイトに掲載した。", "src": [["ANT Innovations", "https://www.antinnovations.jp/news/706/"]]}], "en": {"area": "Funding", "title": "Yoyogi Animation Gakuin's parent group raises <em>¥12.7 billion<\/em>", "lead": "Yoyogi Animation Group, which owns the Yoyogi Animation Gakuin school, said on Dec 21 it raised about ¥12.7 billion in a Series C round. The money will go to M&A and talent development.", "gist": "A group spanning education, IP development and live production has raised a large round.", "details": ["The round was led by the Mirai Sousei No. 4 fund, with 18 institutional investors and companies in Japan and abroad.", "The group was formed in March 2026 by merging Yoyogi Animation Gakuin, VOISING, Utaite and ASOBI GOD."], "voices": [{"head": "Investor confirms", "who": "ANT Innovations", "role": "Participating investor", "text": "It announced its investment on Dec 21 and posted the group's release on its own site."}]}}, {"cat": "news", "area": "AI", "sec": 50, "title": "韓国アニプラス、<em>AIアニメ<\/em>で15社と制作委", "lead": "韓国のアニメ専門局アニプラスが、ウェブトゥーンやゲームなど韓国の15社とAIアニメの制作委員会を発足させた。12月18日にソウルで調印式を開いた。", "src": [["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/aniplus-launches-ai-animation-production-committee-with-15-korean-companies/.245053", "12月21日"], ["ZDNet Korea", "https://zdnet.co.kr/view?no=20261218202250", "12月18日"]], "gist": "韓国の原作をAIと人の手を組み合わせてアニメにし、世界に売る枠組みができた。", "details": ["AIが作った映像をプロのスタッフが演出・修正する「AIハイブリッド」方式で、2Dアニメの時間と費用を減らすとしている。", "参加はウェブトゥーン、ウェブ小説、ゲーム、アニメ制作の15社で、各社とは12月中に個別に覚書を結んでいた。"], "dsrc": [["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/aniplus-launches-ai-animation-production-committee-with-15-korean-companies/.245053"]], "voices": [{"kind": "当事者の声", "head": "グローバル流通も狙う", "who": "アニプラス", "role": "韓国のアニメ専門局", "text": "韓国のIPをAIアニメにして共同制作し、世界への流通を広げると発表した。", "src": [["ZDNet Korea", "https://zdnet.co.kr/view?no=20261218202250"]]}, {"kind": "分析・データ", "head": "成果は作品化しだい", "who": "スペシャルタイムズ", "role": "韓国のメディア", "text": "自社開発の生成ツールで費用を減らせる一方、従来の制作方法との調整が課題になりうると指摘した。", "src": [["スペシャルタイムズ", "https://www.specialtimes.co.kr/news/articleView.html?idxno=493537"]]}], "en": {"area": "AI", "title": "Korea's Aniplus forms <em>AI anime<\/em> committee with 15 firms", "lead": "Korean anime channel Aniplus launched an AI animation production committee with 15 Korean webtoon, game and other companies. The signing ceremony was held in Seoul on Dec 18.", "gist": "A framework now exists to turn Korean IP into anime with AI plus human staff and sell it worldwide.", "details": ["It uses an \"AI hybrid\" method in which professional staff direct and fix AI-generated footage, aiming to cut 2D time and cost.", "The 15 members span webtoons, web novels, games and animation; each had signed a memorandum with Aniplus earlier in December."], "voices": [{"head": "Aiming at global sales", "who": "Aniplus", "role": "Korean anime channel", "text": "It said it will co-produce AI anime from Korean IP and expand distribution worldwide."}, {"head": "Results depend on output", "who": "Special Times", "role": "Korean media outlet", "text": "It noted its in-house tool may cut costs, but fitting it with existing production methods could be a challenge."}]}}, {"cat": "news", "area": "制作ツール", "sec": 45, "title": "Web絵コンテツール「<em>Griffith<\/em>」、無料β公開", "lead": "アニメプロデュース会社のアーチが12月21日、日本式の絵コンテをブラウザで描けるツール「Griffith」のオープンベータを無料で始めた。", "src": [["デジマガ", "https://digimaga.jp/95478/", "12月21日"], ["公募ガイド", "https://koubo.jp/article/152671", "12月21日"]], "gist": "A4縦5コマの日本式絵コンテを、ページ送りを気にせず作れるWebツールが公開された。", "details": ["カットやコマを足し引きしても、カット番号や合計尺が自動で計算される。シナリオの流し込みにも対応する。", "村田和也監督が監修し、産総研と共同研究した。商業TVアニメ1話分の絵コンテで実際に使われた。"], "dsrc": [["Griffith公式", "https://g.archinc.jp/"]], "voices": [{"kind": "当事者の声", "head": "事務作業を減らす", "who": "アーチ", "role": "アニメプロデュース会社", "text": "カット追加に伴うページ調整やセリフ転記の手間を減らし、コンテを考えることに集中できるようにしたと説明した。", "src": [["公募ガイド", "https://koubo.jp/article/152671"]]}], "en": {"area": "Tools", "title": "Web storyboard tool <em>Griffith<\/em> opens free beta", "lead": "Anime producer ARCH opened a free beta of Griffith on Dec 21, a browser tool for drawing Japanese-style anime storyboards.", "gist": "A web tool lets artists build the standard five-panel Japanese storyboard without worrying about page layout.", "details": ["Adding or removing cuts and panels updates cut numbers and total running time automatically, and scripts can be pasted in.", "It was supervised by director Kazuya Murata and developed with AIST; it was used for one episode of a commercial TV anime."], "voices": [{"head": "Less paperwork", "who": "ARCH", "role": "Anime production company", "text": "It said the tool cuts page shuffling and line copying so creators can focus on thinking through the boards."}]}}, {"cat": "news", "area": "興行", "sec": 45, "title": "劇場版「薬屋」、2週目3位で<em>累計21億円<\/em>", "lead": "12月18–20日の全国映画動員で、「劇場版 薬屋のひとりごと 亡妃の秘宝」は3位だった。週末3日間で興収5億400万円、累計は21億円を超えた。", "src": [["映画.com", "https://eiga.com/ranking/jp/", "12月21日"], ["シネマトゥデイ", "https://www.cinematoday.jp/news/N0158577", "12月19日"]], "gist": "公開2週目の週末も上位を保ち、累計の動員は145万人を超えた。", "details": ["首位は新作「アベンジャーズ/ドゥームズデイ」。「映画ちいかわ」は4位で、累計興収は197億円になった。", "「薬屋」は公開8日間で動員117万人、興収17.4億円と12月19日の舞台あいさつで発表されていた。"], "dsrc": [["シネマトゥデイ", "https://www.cinematoday.jp/news/N0158577"]], "voices": [{"kind": "当事者の声", "head": "主演が大ヒットに感謝", "who": "悠木碧", "role": "猫猫役の声優", "text": "12月19日の舞台あいさつで、ヒットへの喜びとファンへの感謝を述べた。", "src": [["シネマトゥデイ", "https://www.cinematoday.jp/news/N0158577"]]}, {"kind": "分析・データ", "head": "最終32億円と予測", "who": "シネマデータラボ", "role": "興行データサイト", "text": "12月19日時点の独自モデルで、最終興収を32.2億円（目安24.9億から45.4億円）と予測した。", "src": [["シネマデータラボ", "https://cinemadatalab.com/movies/kusuriya-no-hitorigoto-movie/"]]}], "en": {"area": "Box office", "title": "Apothecary Diaries film 3rd in week two, <em>¥2.1 billion<\/em> total", "lead": "The Apothecary Diaries: The Late Lady's Treasure ranked 3rd in Japan's Dec 18 to 20 box office, earning ¥504 million over three days. Its total passed ¥2.1 billion.", "gist": "The film held near the top in its second weekend, with admissions above 1.45 million.", "details": ["Avengers: Doomsday opened at No. 1. Chiikawa the Movie placed 4th, with a total of ¥19.7 billion.", "At a Dec 19 stage event, the film was reported at 1.17 million admissions and ¥1.74 billion after eight days."], "voices": [{"head": "Lead thanks fans", "who": "Aoi Yuki", "role": "Voice of Maomao", "text": "At the Dec 19 stage greeting she expressed joy at the hit and thanked fans."}, {"head": "¥3.2 billion forecast", "who": "Cinema Data Lab", "role": "Box office data site", "text": "Its model as of Dec 19 forecast a final gross of ¥3.22 billion, with a range of ¥2.49 to ¥4.54 billion."}]}}, {"cat": "news", "area": "AI", "sec": 40, "title": "米Higgsfield、<em>AIアニメ<\/em>制作ツールを公開", "lead": "米国の動画AI企業Higgsfieldが12月19日、脚本や漫画からアニメの場面を生成する「Anime Studio」を公開した。1場面最長45秒で、日本語のせりふにも対応する。", "src": [["アスキー（Yahoo!ニュース）", "https://news.yahoo.co.jp/articles/0cad81e350d5200e6779e10d4cbdc44246024547", "12月21日"], ["Higgsfield", "https://higgsfield.ai/blog/meet-higgsfield-anime-studio", "12月19日"]], "gist": "キャラクターや背景を1つの企画で管理し、話を重ねられるAIアニメの道具が出た。", "details": ["脚本、キャラクター、背景を1つのプロジェクトで管理し、同じ見た目のキャラを場面をまたいで使える。", "ブラウザのほか、ClaudeやChatGPTからも連携機能を通じて使える。有料プランは月19ドルから。"], "dsrc": [["all-ai.de", "https://www.all-ai.de/news/news26/higgsfield-anime-studio-start"]], "voices": [{"kind": "分析・データ", "head": "基盤モデルは非公開", "who": "AI Post Hub", "role": "AI専門メディア", "text": "発表では土台となるモデルの構成や品質の指標が示されていないと指摘した。", "src": [["AI Post Hub", "https://www.aiposthub.com/en/higgsfield-anime-studio-claude-mcp-en-9fd5ef/"]]}], "en": {"area": "AI", "title": "Higgsfield launches <em>AI anime<\/em> tool Anime Studio", "lead": "US video AI company Higgsfield released Anime Studio on Dec 19, which turns scripts or manga into anime scenes. Each scene runs up to 45 seconds and supports Japanese dialogue.", "gist": "A new AI tool keeps characters and settings in one project so episodes can be built up over time.", "details": ["Scripts, characters and backgrounds sit in one project, and a character's look carries across scenes.", "It runs in the browser and through integrations in Claude and ChatGPT; paid plans start at $19 a month."], "voices": [{"head": "Model not disclosed", "who": "AI Post Hub", "role": "AI news outlet", "text": "It noted the launch did not disclose the underlying model or quality metrics."}]}}, {"cat": "news", "area": "縦型", "sec": 40, "title": "Sockets、シンガポール社と<em>縦型アニメ<\/em>で提携", "lead": "エンタメデータ企業のSocketsが、シンガポールのショートドラマ会社RisingJoyと覚書を結んだ。漫画やライトノベルを縦型の短尺アニメにして海外に出す。", "src": [["Deadline", "https://deadline.com/2026/12/vertical-micro-anime-sockets-risingjoy-japan-1237253013/", "12月17日"], ["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/risingjoy-sockets-partner-to-create-lsquo-micro-anime-rsquo/.245058", "12月21日"]], "gist": "データで原作を選び、縦型の短いアニメとして世界に届ける試みが始まる。", "details": ["Socketsのデータ基盤で映像化に向く作品を探し、権利会社や出版社と組んで制作する。", "最初の作品は2027年に海外で出す計画。実写のショートドラマや商品化、共同出資も検討する。"], "dsrc": [["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/risingjoy-sockets-partner-to-create-lsquo-micro-anime-rsquo/.245058"]], "voices": [{"kind": "当事者の声", "head": "データで原作を選ぶ", "who": "Sockets", "role": "エンタメデータ企業", "text": "自社のデータは日本の映像会社でも使われてきたとし、原作選びに生かすと説明した。", "src": [["Deadline", "https://deadline.com/2026/12/vertical-micro-anime-sockets-risingjoy-japan-1237253013/"]]}], "en": {"area": "Vertical", "title": "Sockets partners with Singapore firm on <em>vertical micro-anime<\/em>", "lead": "Japanese entertainment data company Sockets signed a memorandum with Singapore microdrama company RisingJoy. They will adapt manga and light novels into short vertical anime for overseas audiences.", "gist": "A data-driven effort to pick source works and deliver them worldwide as short vertical anime is starting.", "details": ["Sockets' data platform will find titles suited to adaptation, produced with rights holders and publishers.", "The first titles are planned for international release in 2027; live-action microdramas, merchandise and co-investment are also on the table."], "voices": [{"head": "Choosing titles by data", "who": "Sockets", "role": "Entertainment data company", "text": "It said its data has been used by Japanese video companies and will guide title selection."}]}}, {"cat": "news", "area": "配信", "sec": 35, "title": "Muse Asia、『ダンダダン』<em>第3期<\/em>をアジア配信", "lead": "アジア向け配信会社のMuse Asiaが12月20日、TVアニメ『ダンダダン』第3期の配信権を取得し、2027年7月の放送開始に合わせて同時配信すると発表した。", "src": [["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/muse-asia-licenses-dan-da-dan-anime-3rd-season/.245082", "12月21日"]], "gist": "第3期もアジアの視聴者が日本と同時に見られることが決まった。", "details": ["第3期の監督は若野哲也。脚本の瀬古浩司らスタッフが続投する。", "ジャンプフェスタ2027では、劇場版『ダンダダン』の2028年公開も発表されていた。"], "voices": [], "en": {"area": "Streaming", "title": "Muse Asia licenses <em>Dan Da Dan<\/em> Season 3", "lead": "Muse Asia said on Dec 20 it licensed Season 3 of the Dan Da Dan TV anime and will simulcast it from the July 2027 premiere.", "gist": "Viewers in Asia will again be able to watch the new season at the same time as Japan.", "details": ["Tetsuya Wakano directs Season 3, with scriptwriter Hiroshi Seko and other staff returning.", "At Jump Festa 2027, a Dan Da Dan feature film was also announced for 2028."], "voices": []}}, {"cat": "news", "area": "訃報", "sec": 30, "title": "声優の<em>野田圭一<\/em>さんが死去、83歳", "lead": "青二プロダクションは12月21日、声優の野田圭一さんが12月4日に大動脈解離のため亡くなったと発表した。83歳だった。", "src": [["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/voice-actor-keiichi-noda-dies-at-83/.245086", "12月21日"], ["コミックナタリー", "https://natalie.mu/comic/news/700801", "12月21日"]], "gist": "「グレートマジンガー」などで知られる声優の訃報を、所属事務所が伝えた。", "details": ["「グレートマジンガー」の剣鉄也、『ONE PIECE』のサターン聖などを演じた。1968年版「サイボーグ009」では008の声を担当した。", "葬儀は遺族の意向で近親者のみで行われた。"], "voices": [], "en": {"area": "Obituary", "title": "Voice actor <em>Keiichi Noda<\/em> dies at 83", "lead": "Aoni Production announced on Dec 21 that voice actor Keiichi Noda died on Dec 4 of aortic dissection. He was 83.", "gist": "His agency reported the death of the voice actor known for Great Mazinger and other roles.", "details": ["His roles include Tetsuya Tsurugi in Great Mazinger and Saint Jaygarcia Saturn in One Piece; he voiced 008 in the 1968 Cyborg 009.", "A private funeral was held with close relatives only, at the family's wish."], "voices": []}}, {"cat": "news", "area": "配信", "sec": 30, "title": "ABEMA、『呪術廻戦』全59話を<em>無料一挙<\/em>", "lead": "ABEMAは12月22日から『呪術廻戦』のTVシリーズ全59話を無料で一挙放送する。作中の「百鬼夜行」の日にあたる24日には『劇場版 呪術廻戦 0』も無料で流す。", "src": [["PR TIMES（ABEMA）", "https://prtimes.com/main/html/searchrlp/company_id/64643", "12月21日"]], "gist": "年末から年明けにかけ、シリーズをまとめて無料で見られる機会ができた。", "details": ["年末企画の一環で、「蒼天の拳」など遊技機でおなじみのアニメ6シリーズも22日から順次無料で流す。", "『呪術廻戦』第4期は2027年10月放送と、ジャンプフェスタ2027で発表されている。"], "voices": [], "en": {"area": "Streaming", "title": "ABEMA streams all 59 <em>Jujutsu Kaisen<\/em> episodes free", "lead": "ABEMA will stream all 59 Jujutsu Kaisen TV episodes free from Dec 22. On Dec 24, the date of the story's Night Parade, it will also air Jujutsu Kaisen 0 for free.", "gist": "Over the holidays, viewers get a free chance to catch up on the whole series.", "details": ["As part of a year-end campaign, six other series such as Fist of the Blue Sky also stream free from Dec 22.", "Jujutsu Kaisen Season 4 was announced at Jump Festa 2027 for October 2027."], "voices": []}}, {"cat": "work", "area": "TV", "sec": 40, "title": "新「レイアース」第2クール、<em>梶浦由記<\/em>ユニットがED", "lead": "新「魔法騎士レイアース」第2クールのPVと主題歌が12月21日に発表された。EDはFictionJunction YUUKAの新曲で、OPはポルカドットスティングレイが歌う。", "src": [["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/magic-knight-rayearth-anime-2nd-part-reveals-promo-video-cast-theme-songs-by-fictionjunction-yuuka-/.245068", "12月21日"], ["ナタリー", "https://natalie.mu/", "12月21日"]], "gist": "1月6日に始まる第2クールの音楽と追加キャストが明らかになった。", "details": ["FictionJunction YUUKAは梶浦由記と南里侑香のユニット。この名義での新しいアニメ曲は20年近くぶりという。", "ED曲「私がいるよ」は1月7日に配信される。新ビジュアルと追加キャストも公開された。"], "voices": [], "en": {"area": "TV", "title": "New Rayearth part 2 gets <em>Yuki Kajiura<\/em> unit ending", "lead": "The promo video and theme songs for part 2 of the new Magic Knight Rayearth were revealed on Dec 21. FictionJunction YUUKA sings the ending and Polkadot Stingray the opening.", "gist": "Music and added cast were revealed for the second part, starting Jan 6.", "details": ["FictionJunction YUUKA pairs Yuki Kajiura and Yuuka Nanri; it is their first new anime song under that name in almost 20 years.", "The ending song streams on Jan 7. A new key visual and added cast were also revealed."], "voices": []}}, {"cat": "work", "area": "すだち", "sec": 35, "title": "「すだちの魔王城」、Prime Videoで<em>大みそか<\/em>先行", "lead": "森下真の漫画が原作のTVアニメ「すだちの魔王城」が、12月31日にPrime Videoで先行配信される。追加キャストに楠大典、檜山修之らが決まった。", "src": [["Anime News Network", "https://www.animenewsnetwork.com/news/2026-12-21/the-fledgling-demon-lord-starter-shop-anime-reveals-4-new-cast-members-december-31-advance-streaming/.245091", "12月21日"], ["コミックナタリー", "https://natalie.mu/comic", "12月21日"]], "gist": "1月の放送を前に、大みそかから先に見られるようになる。", "details": ["1月5日からアニメタイムズとDMM TVで、7日からほかの配信サービスでも配信する。", "追加キャストは楠大典、檜山修之、伊瀬茉莉也、藤寺美徳の4人。第1話のあらすじも公開された。"], "voices": [], "en": {"area": "New series", "title": "Sudachi no Maojo streams early on <em>New Year's Eve<\/em>", "lead": "The TV anime of Makoto Morishita's manga Sudachi no Maojo will stream early on Prime Video on Dec 31. Taiten Kusunoki and Nobuyuki Hiyama join the cast.", "gist": "Ahead of its January run, viewers can start watching on New Year's Eve.", "details": ["It streams on Anime Times and DMM TV from Jan 5, and on other services from Jan 7.", "The four new cast members are Taiten Kusunoki, Nobuyuki Hiyama, Mariya Ise and Minori Fujidera; the first episode's synopsis was also released."], "voices": []}}, {"cat": "work", "area": "周年", "sec": 30, "title": "「ひだまりスケッチ」<em>20周年<\/em>で第1期を再放送", "lead": "蒼樹うめ原作のTVアニメ「ひだまりスケッチ」の20周年プロジェクトが始動した。2027年1月10日からTOKYO MXとBS11で第1期を再放送する。", "src": [["コミックナタリー", "https://natalie.mu/comic/news/list/order_by/views", "12月21日"]], "gist": "放送開始から20年の節目に、記念企画と第1期の再放送が決まった。", "details": ["第1期は2007年1月に放送が始まった。再放送は2027年1月10日から2局で行う。", "原作は芳文社の「まんがタイムきらら」系の4コマ漫画。20周年企画の第1弾として発表された。"], "voices": [], "en": {"area": "Anniversary", "title": "Hidamari Sketch <em>20th anniversary<\/em> brings season 1 rerun", "lead": "A 20th anniversary project for the Hidamari Sketch TV anime, based on Ume Aoki's manga, has begun. Season 1 reruns on Tokyo MX and BS11 from Jan 10, 2027.", "gist": "Marking 20 years since it first aired, an anniversary project and a rerun of season 1 were announced.", "details": ["Season 1 first aired in January 2007; the rerun starts on two channels on Jan 10, 2027.", "The source is a four-panel manga by Ume Aoki; the rerun was announced as part of the anniversary project."], "voices": []}}, {"cat": "work", "area": "周年", "sec": 30, "title": "「モルカー」5周年、<em>特別編<\/em>を1月10日放送", "lead": "ストップモーションアニメ「PUI PUI モルカー」の5周年を記念した特別エピソードが、2027年1月10日に放送される。予告映像とビジュアルが公開された。", "src": [["アニメ!アニメ!", "https://animeanime.jp/article/2026/12/21/105826.html", "12月21日"], ["Crunchyroll News", "https://www.crunchyroll.com/news/latest/2026/12/21/from-far-away-anime-second-cour-premiere-date", "12月21日"]], "gist": "2021年に話題を呼んだモルモットの車のアニメが、5年ぶりの節目に新作で戻る。", "details": ["第1作は2021年1月に放送され、羊毛フェルトの人形を1コマずつ動かした映像で話題を集めた。", "特別エピソードはケーキをめぐる話で、新しい予告映像が12月21日に公開された。"], "voices": [], "en": {"area": "Anniversary", "title": "Pui Pui Molcar marks 5 years with <em>special episode<\/em> Jan 10", "lead": "A special episode for the fifth anniversary of the stop-motion anime Pui Pui Molcar airs on Jan 10, 2027. A trailer and visual were released.", "gist": "The guinea pig car anime that caught on in 2021 returns with new work for its fifth anniversary.", "details": ["The first series aired in January 2021 and drew attention for frame-by-frame animation of felt puppets.", "The special centers on a cake, and a new trailer was released on Dec 21."], "voices": []}}, {"cat": "work", "area": "TV", "sec": 30, "title": "「彼方から」第2クール、<em>1月3日<\/em>開始", "lead": "ひかわきょうこの少女漫画が原作のTVアニメ「彼方から」の第2クールが、1月3日に第13話から始まる。海外ではCrunchyrollが配信する。", "src": [["Crunchyroll News", "https://www.crunchyroll.com/news/latest/2026/12/21/from-far-away-anime-second-cour-premiere-date", "12月21日"]], "gist": "秋から続く異世界ファンタジーが、年明けすぐに後半へ進む。", "details": ["監督は「アルスラーン戦記」の阿部記之、制作はスタジオディーン。", "第1クールでは海外スタジオの作画参加報告も相次いでいた。"], "voices": [], "en": {"area": "TV", "title": "From Far Away part 2 starts <em>Jan 3<\/em>", "lead": "The second part of the TV anime of Kyoko Hikawa's shojo manga From Far Away begins with episode 13 on Jan 3. Crunchyroll streams it overseas.", "gist": "The fantasy that began in the fall moves into its second half right after New Year.", "details": ["Noriyuki Abe of The Heroic Legend of Arslan directs at Studio DEEN.", "During part 1, overseas studios often reported taking part in its animation."], "voices": []}}, {"cat": "voice", "area": "アオアシ", "sec": 25, "title": "「アオアシ」2期後半の特報、<em>中武学<\/em>さんが総作監", "lead": "「アオアシ」キャラクターデザインの中武学さんが12月22日、第2クール特報で総作画監督の一部を担ったとXで報告した。第2クールは2027年4月にEテレで放送する。", "src": [["X", "https://x.com/uirozamurai/status/2135031636899340560", "12月22日"]], "gist": "2期後半の放送時期発表に合わせ、キャラデザ担当が特報の作業を明かした。", "details": [], "voices": [{"kind": "現場の声", "head": "制作陣への応援を", "who": "中武学", "role": "キャラクターデザイン・アニメーター", "text": "特報の総作監を一部担当したと報告し、トムスの制作陣が頑張っているので応援をと呼びかけた。", "src": [["X", "https://x.com/uirozamurai/status/2135031636899340560"]]}], "en": {"area": "Aoashi", "title": "<em>Manabu Nakatake<\/em> on Aoashi teaser", "lead": "Aoashi character designer Manabu Nakatake posted on Dec 22 that he served as part of the chief animation direction for the part 2 teaser. Part 2 airs on NHK E-Tele in April 2027.", "gist": "As part 2's airdate was announced, the character designer shared his work on the teaser.", "details": [], "voices": [{"head": "Cheering the team", "who": "Manabu Nakatake", "role": "Character designer and animator", "text": "He said he handled part of the teaser's chief animation direction and asked fans to support TMS's hard-working staff."}]}}, {"cat": "voice", "area": "海外スタジオ", "sec": 25, "title": "「生徒会にも穴はある！」11話、<em>中国スタジオ<\/em>が第二原画", "lead": "中国のアニメ制作会社AwaWaVerseが12月21日、TVアニメ「生徒会にも穴はある！」第11話の第二原画を担当したとXで報告した。参加は2度目という。", "src": [["X", "https://x.com/AwaWaVerse/status/2135001113002905953", "12月21日"]], "gist": "日本のTVアニメの作画工程に、海外スタジオの参加が続いている。", "details": [], "voices": [{"kind": "現場の声", "head": "再び任されたことに感謝", "who": "AwaWaVerse", "role": "中国のアニメ制作会社", "text": "11話の第二原画に再び参加したと報告し、制作プロデューサーへの感謝を述べた。担当者名も挙げた。", "src": [["X", "https://x.com/AwaWaVerse/status/2135001113002905953"]]}, {"kind": "現場の声", "head": "担当者も報告", "who": "有希", "role": "アニメーター（第二原画）", "text": "11話の第二原画を担当したと投稿し、次週の最終話も見てほしいと呼びかけた。", "src": [["X", "https://x.com/YouXi69912/status/2134345373657514344"]]}], "en": {"area": "Overseas studio", "title": "Seitokai ni mo Ana wa Aru! ep 11: <em>Chinese studio<\/em> on 2nd key", "lead": "Chinese animation company AwaWaVerse posted on Dec 21 that it handled second key animation for episode 11 of Seitokai ni mo Ana wa Aru!. It said this was its second time on the show.", "gist": "Overseas studios keep joining the drawing stages of Japanese TV anime.", "details": [], "voices": [{"head": "Thanks for another chance", "who": "AwaWaVerse", "role": "Chinese animation company", "text": "It reported working on episode 11's second key animation again, thanked the producers and named its artists."}, {"head": "Artist reports too", "who": "Youxi", "role": "Animator (second key)", "text": "The artist posted about handling second key animation for episode 11 and invited fans to watch next week's finale."}]}}, {"cat": "voice", "area": "チー付与", "sec": 25, "title": "「チー付与」最終回、<em>監督ら<\/em>がXで振り返り", "lead": "TVアニメ「チー付与」が12月22日に最終回を迎える。放送後の24時30分ごろから、本間修監督らがXの音声配信で全12話を振り返る。", "src": [["X（チー付与公式）", "https://x.com/chi_fuyo/status/2134846322893279564", "12月21日"]], "gist": "最終回の直後に、作り手が作品を語る場が設けられる。", "details": [], "voices": [{"kind": "現場の声", "head": "監督と構成、Pが登壇", "who": "本間修ほか", "role": "監督、シリーズ構成、アニメーションP", "text": "本間修監督、シリーズ構成の米内山陽子さん、辻アニメーションPが第1–12話を振り返ると公式が告知した。", "src": [["X", "https://x.com/Itchii_MAG/status/2135149786223554985"]]}], "en": {"area": "Chi Fuyo", "title": "Chi Fuyo finale: <em>director and staff<\/em> look back on X", "lead": "The TV anime Chi Fuyo airs its finale on Dec 22. From about 12:30 a.m. after the broadcast, director Osamu Honma and others will look back on all 12 episodes in an X audio session.", "gist": "Right after the finale, the creators will talk about the series.", "details": [], "voices": [{"head": "Director, writer and producer", "who": "Osamu Honma and staff", "role": "Director, series writer, animation producer", "text": "The official account said the director, series writer Yoko Yonaiyama and the animation producer will review episodes 1 to 12."}]}}]};
+
+/* ===== 言語（日本語 / English）。?lang= ＞ 前回の選択 ＞ ブラウザの言語 の順で決める ===== */
+const LANG = (()=>{
+  let q = null; try{ q = new URLSearchParams(location.search).get("lang"); }catch(_){}
+  if(q==="en"||q==="ja"){ try{ localStorage.setItem("ahl-lang",q); }catch(_){} return q; }
+  try{ const v = localStorage.getItem("ahl-lang"); if(v==="en"||v==="ja") return v; }catch(_){}
+  return /^ja\b/i.test(navigator.language||"ja") ? "ja" : "en";
+})();
+const EN = LANG==="en";
+const HAS_EN = ISSUE.items.every(it=>it.en && it.en.title);
+document.documentElement.lang = EN ? "en" : "ja";
+/* 表示用の記事データ：英語のときは en の中身で上書きする（出典やURLは共通） */
+const VIEW = ISSUE.items.map(it=>{
+  if(!EN || !it.en) return it;
+  const e = it.en;
+  return {...it, ...e,
+    details: e.details || it.details,
+    voices: it.voices.map((v,j)=>({...v, ...((e.voices||[])[j]||{})}))};
+});
+const T = EN ? {
+  title:"Anime Industry Headlines", logo:'Anime <span>Headlines</span>', genre:"Sections",
+  cats:{news:"Industry",work:"New titles",voice:"From the field"}, all:"All",
+  kind:{"当事者の声":"Firsthand","現場の声":"From the field","専門家の見解":"Expert view","分析・データ":"By the numbers","反響":"Reactions"},
+  src:"Source: ", flip:"Swipe for context", summary:"Summary", context:"Context", voices:"Voices", share:"Share",
+  end:"Lineup & notes", lineup:"In this issue", flipEnd:"Swipe for editor's notes", editors:"From the editors",
+  next:"Next", top:"Back to top", list:"Open lineup", prev:"Previous", close:"Close",
+  copied:"Link copied", notYet:"Sharing works on the published page",
+  lineupTitle:"In this issue", backTitle:"Back issues", searching:"Looking…", latest:"Latest", readLatest:"Read the latest issue",
+  read:"Read", yest:["Yesterday","2 days ago"], daysAgo:k=>k+" days ago", nowReading:l=>`You are reading the ${l} issue.`,
+  noBack:"No back issues yet. Each morning's issue is kept here for 7 days.",
+  jaOnly:"This issue is available in Japanese only.",
+  langBtn:"JA", langLabel:"日本語で読む",
+  appBtn:"Add to Home Screen", appCta:"Open each morning from an icon, like an app", appTitle:"Add to Home Screen", appGo:"Add to Home Screen", added:"Added to your Home Screen",
+  appLead:"Open it like an app, full screen, from an icon on your Home Screen. Issues you have opened stay readable even with a weak signal.",
+  appIOS:["Tap the Share button (□ with ↑) at the bottom of the screen (top right on iPad)","Scroll down and tap “Add to Home Screen”","Tap “Add” at the top right"],
+  appOther:["Open the browser menu (︙ or …)","Tap “Add to Home screen” or “Install app”","Confirm with “Add” (or “Install”)"],
+  appIOSNote:"In Chrome on Android or a computer, choose “Add to Home screen” or “Install app” from the browser menu (︙).",
+  appOtherNote:"In Safari on iPhone or iPad, use the Share button (□ with ↑) and choose “Add to Home Screen”.",
+  how:"How this issue is made", gouLabel:"Open back issues"
+} : {
+  title:"アニメ業界ヘッドライン", logo:'アニメ業界<span>ヘッドライン</span>', genre:"ジャンル",
+  cats:{news:"業界ニュース",work:"新作・作品",voice:"現場から"}, all:"ぜんぶ",
+  kind:{"当事者の声":"本人コメント","現場の声":"現場から","専門家の見解":"識者のひとこと","分析・データ":"数字で見る","反響":"読者の声"},
+  src:"出典：", flip:"横にめくると解説", summary:"あらすじ", context:"解説", voices:"コメント", share:"シェア",
+  end:"ラインナップ・編集部より", lineup:"今号のラインナップ", flipEnd:"横にめくると編集部より", editors:"編集部より",
+  next:"次のカットへ", top:"最初から", list:"ラインナップを開く", prev:"前のカット", close:"閉じる",
+  copied:"リンクをコピーしました", notYet:"公開後のページでシェアできます",
+  lineupTitle:"今号のラインナップ", backTitle:"バックナンバー", searching:"さがしています…", latest:"最新", readLatest:"最新号を読む",
+  read:"読む", yest:["昨日","一昨日"], daysAgo:k=>k+"日前", nowReading:l=>`いま読んでいるのは ${l} です。`,
+  noBack:"まだ読める過去の号がありません。公開ページでは、毎朝の号がここに7日分たまっていきます。",
+  jaOnly:"",
+  langBtn:"EN", langLabel:"Read in English",
+  appBtn:"ホーム画面に追加", appCta:"毎朝アイコンからすぐ開けます", appTitle:"ホーム画面に追加", appGo:"ホーム画面に追加する", added:"ホーム画面に追加しました",
+  appLead:"アプリのように、ホーム画面のアイコンから全画面で開けます。一度開いた号は、電波が弱い所でも読めます。",
+  appIOS:["画面下（iPadは右上）の共有ボタン（□に↑）を押す","メニューを下にスクロールして「ホーム画面に追加」を押す","右上の「追加」を押す"],
+  appOther:["ブラウザのメニュー（︙ や … のボタン）を開く","「ホーム画面に追加」または「アプリをインストール」を押す","確認が出たら「追加」（または「インストール」）を押す"],
+  appIOSNote:"AndroidやパソコンのChromeでは、ブラウザのメニュー（︙）から「ホーム画面に追加」または「アプリをインストール」を選びます。",
+  appOtherNote:"iPhoneやiPadのSafariでは、共有ボタン（□に↑）から「ホーム画面に追加」を選びます。",
+  how:"この号の作り方", gouLabel:"バックナンバーを開く"
+};
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const WK_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+/* 「11月27日」→「Nov 27」 */
+const dateEn = s => EN ? String(s).replace(/(\d{1,2})月(\d{1,2})日/g,(_,m,d)=>`${MON[m-1]} ${+d}`) : s;
+
+/* ===== この号の作り方（毎号共通。{…} は号データから自動で埋まる） ===== */
+const TARGET = 20;
+const MIX = {news:.55, work:.30, voice:.15};
+const RULES = [
+  "<b>鮮度</b>基本は24時間以内のニュース。今号は{range}から集め、{fresh}。",
+  "<b>出典</b>会社の公式発表、通信社、アニメ専門メディアを優先。SNSだけが情報源の話題は「現場から」に回す。",
+  "<b>選ぶ基準</b>アニメ業界のお金や仕組み、働き方が動いたかどうか。スタジオや資本、配信・興行の数字、制作現場の変化を重く見る。ゴシップや炎上ネタは扱わない。",
+  "<b>見出し</b>派手さより中身。目立たなくても大事な話は、見出しでちゃんと伝える。",
+  "<b>本数とバランス</b>1号20本が目安。業界ニュース・新作/作品・現場からを55:30:15くらいで（{target}本なら{targetMix}）。今号は{n}本（{mix}）。",
+  "<b>明るい話題</b>うれしいニュースを毎号2本以上入れる。",
+  "<b>現場から</b>クレジットのある作り手本人が公開している発信だけ。噂、リーク、発売前のネタバレは載せない。"
+];
+const RULES_EN = [
+  "<b>Freshness</b>Mostly news from the last 24 hours. This issue covers {range}; {fresh}.",
+  "<b>Sources</b>Official company announcements, wire services and anime trade media come first. Stories that rest only on social media go to “From the field”.",
+  "<b>What we pick</b>Whether money, structures or working conditions in the anime industry moved: studios and capital, streaming and box office numbers, changes on the production floor. No gossip or flame wars.",
+  "<b>Headlines</b>Substance over hype. Quiet but important stories still get a clear headline.",
+  "<b>Mix</b>About 20 stories per issue, split roughly 55:30:15 between industry news, new titles and voices from the field ({target} stories would be {targetMix}). This issue: {n} stories ({mix}).",
+  "<b>Good news</b>At least two pieces of good news in every issue.",
+  "<b>From the field</b>Only public posts by credited creators themselves. No rumors, leaks or spoilers before release."
+];
+const EDITOR_NOTE_EN = "For each story we try to gather two comments or analyses from different positions and outlets, and we do not pad when we cannot find them. Every item is a quick summary, so please check the linked sources for details. Story selection and summaries are made by AI (Anthropic's Claude) while checking the sources; the English edition is translated by the same AI. If anything differs, the source is correct.";
+const VOICE_NOTE_EN = "Comments are summaries of what was said or analyzed, not direct quotes. ";
+const FEW_NOTE_EN = "We could only confirm one voice from a different position this time, so we did not add more.";
+const EDITOR_NOTE = "各カットのコメントや分析は、なるべく違う立場・違う媒体から2つずつ集めています。見つからないときは無理に足しません。どの記事も速報としての要約なので、くわしくは出典のリンク先で確かめてください。記事選びと要約は、AI（Anthropic社のClaude）が出典を確認しながら作っています。食い違いがあれば、出典の内容を正としてください。";
+const VOICE_NOTE = "コメントは発言や分析の要約で、そのままの引用ではありません。";
+const FEW_NOTE = "今回は別の立場の声を1つしか確認できなかったため、無理に増やしていません。";
+
+/* ===== 以下は描画（毎日変えない） ===== */
+const CATS = {news:[T.cats.news,"--c-news"], work:[T.cats.work,"--c-work"], voice:[T.cats.voice,"--c-voice"]};
+const KIND = T.kind;
+const $ = s => document.querySelector(s);
+const feed = $("#feed");
+const pad = n => String(n).padStart(2,"0");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain = s => String(s).replace(/<[^>]+>/g,"");
+const tc = sec => `${EN?"":"尺 "}${Math.floor(sec/60)}:${pad(sec%60)}`;
+
+/* 日本語を文節ごとに区切り、文節の切れ目でだけ改行する */
+const SEG = (typeof Intl!=="undefined" && Intl.Segmenter) ? new Intl.Segmenter("ja",{granularity:"word"}) : null;
+const OPEN = /^[「『（(【〈《［\[“]+$/;
+const GLUE = /^[ぁ-ゟー、。，．・：；！？!?」』）)】〉》］\]”…ー\s]+$/;
+const NUMGLUE = (cur,w) =>
+  (/[0-9０-９.,．]$/.test(cur) && /^[0-9０-９.,．%％万億兆千百十年月日時分秒本話期作人円位倍件歳回巻号週部館曲枚社分台割]/.test(w)) ||
+  (/[–\-－/]$/.test(cur) && /^[0-9０-９]/.test(w)) ||
+  (/[0-9０-９]$/.test(cur) && /^[–\-－/]/.test(w)) ||
+  /(約|第|全|計|各|毎)$/.test(cur) ||
+  (/[一-鿿々〆ヶァ-ヺーA-Za-z0-9０-９]$/.test(cur) && /^[一-鿿々〆ヶァ-ヺー]/.test(w)) ||
+  (/[A-Za-z0-9.]$/.test(cur) && /^[A-Za-z0-9.]/.test(w)) ||
+  (/[一-鿿々]$/.test(cur) && /^[A-Za-z]/.test(w));
+function phraseText(str){
+  str = String(str);
+  if(!SEG || EN) return esc(str);
+  const out = []; let cur = "";
+  for(const {segment:w} of SEG.segment(str)){
+    if(cur && (GLUE.test(w) || OPEN.test(cur) || NUMGLUE(cur,w))) cur += w;
+    else { if(cur) out.push(cur); cur = w; }
+  }
+  if(cur) out.push(cur);
+  return out.map(esc).join("<wbr>");
+}
+const phraseTitle = t => String(t).split(/(<em>.*?<\/em>)/).map(part=>{
+  const m = part.match(/^<em>(.*)<\/em>$/);
+  return m ? `<em>${phraseText(m[1])}</em>` : phraseText(part);
+}).filter(Boolean).reduce((acc,h,i,arr)=>{
+  const nextFirst = (arr[i+1]||"").replace(/^<em>/,"").charAt(0);
+  return acc + h + (i<arr.length-1 && !GLUE.test(nextFirst) ? "<wbr>" : "");
+},"");
+const srcHtml = arr => arr.map(([n,u,d]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>${d?(EN?", ":"・")+esc(dateEn(d)):""}`).join(EN?" / ":"　");
+
+(function(){
+  const dt = new Date(ISSUE.date+"T12:00:00+09:00");
+  const [, m, d] = ISSUE.date.split("-").map(Number);
+  $("#gou").innerHTML = EN ? `${MON[m-1]} ${d}<span class="wd"> (${WK_EN[dt.getDay()]})</span>` : `${m}/${d}<span class="wd">(${"日月火水木金土"[dt.getDay()]})</span>号`;
+})();
+
+function rulesHtml(){
+  const c = {news:0, work:0, voice:0};
+  ISSUE.items.forEach(it=>c[it.cat]++);
+  const label = o => EN ? `industry ${o.news}, new titles ${o.work}, from the field ${o.voice}` : `業界ニュース${o.news}・新作/作品${o.work}・現場から${o.voice}`;
+  const t = {news:Math.round(TARGET*MIX.news), work:Math.round(TARGET*MIX.work)}; t.voice = TARGET-t.news-t.work;
+  const E = (EN && ISSUE.en) || {};
+  const map = EN
+    ? {range:E.range||ISSUE.range, fresh:E.freshnessNote||(ISSUE.freshnessNote?ISSUE.freshnessNote:"almost everything is from the last 24 hours"), target:TARGET, targetMix:label(t), n:ISSUE.items.length, mix:label(c)}
+    : {range:ISSUE.range, fresh:ISSUE.freshnessNote||"ほぼすべてが直近24時間の情報", target:TARGET, targetMix:label(t), n:ISSUE.items.length, mix:label(c)};
+  return (EN?RULES_EN:RULES).map(r=>{
+    const filled = r.replace(/\{(\w+)\}/g,(_,k)=>map[k]);
+    const [head, ...rest] = filled.split("</b>");
+    return `<li class="jp">${head}</b>${phraseText(rest.join("</b>"))}</li>`;
+  }).join("");
+}
+
+const ICONS = {
+  news:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10M7 16h7"/></svg>',
+  work:'<svg viewBox="0 0 24 24"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 9l2.5-5 3 1.2L7 9M10 9l2.5-5 3 1.2L13 9M16 9l2.5-5 1.5.6V9"/></svg>',
+  voice:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 3v-3H4z"/><path d="M8 9h8M8 12h5"/></svg>'
+};
+const shareIcon = `<svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg>`;
+
+function render(){
+  let html = "";
+  VIEW.forEach((it,i)=>{
+    const n = i+1, [catName, color] = CATS[it.cat];
+    const pages = [];
+    const more = it.gist || it.details.length || it.voices.length;
+    pages.push(`<section class="page"><div class="inner">
+      <span class="area">${esc(it.area)}</span>
+      <h2 class="jp">${phraseTitle(it.title)}</h2>
+      <p class="lead jp">${phraseText(it.lead)}</p>
+      <p class="src">${T.src}${srcHtml(it.src)}</p>
+      ${more?`<button class="hint" data-flip>${T.flip}</button>`:""}
+    </div></section>`);
+    const dens = n => { n = EN ? n/2.3 : n; return n<90 ? "d-s" : n>210 ? "d-l" : "d-m"; };
+    if(it.gist || it.details.length){
+      const len = (it.gist||"").length + it.details.join("").length;
+      pages.push(`<section class="page ${dens(len)}"><div class="inner">
+        ${it.gist?`<p class="label">${T.summary}</p><p class="gist jp">${phraseText(it.gist)}</p>`:""}
+        ${it.details.length?`<p class="label">${T.context}</p><ol class="steps">${it.details.map((d,j)=>`<li><span>${j+1}</span><p class="jp">${phraseText(d)}</p></li>`).join("")}</ol>`:""}
+        ${it.dsrc?`<p class="src">${T.src}${srcHtml(it.dsrc)}</p>`:""}
+      </div></section>`);
+    }
+    if(it.voices.length){
+      const msgs = it.voices.map((v,j)=>`<div class="msg${j%2?" r":""}"><span class="av">${esc(v.who.slice(0,1))}</span>
+        <div class="bubble"><span class="kind">${esc(KIND[v.kind]||v.kind)}</span><b class="jp">${phraseText(v.head)}</b><span class="jp">${phraseText(v.text)}</span>
+        <span class="who">${esc(v.who)}${EN?"  ":"　"}<span>${esc(v.role)}</span></span>${v.src?`<span class="src">${T.src}${srcHtml(v.src)}</span>`:""}</div></div>`).join("");
+      const vlen = it.voices.map(v=>v.head+v.text).join("").length;
+      pages.push(`<section class="page ${dens(vlen*0.8)}"><div class="inner"><p class="label">${T.voices}</p><div class="chat">${msgs}</div><p class="note">${EN?VOICE_NOTE_EN:VOICE_NOTE}${it.voices.length<2?(EN?FEW_NOTE_EN:FEW_NOTE):""}</p></div></section>`);
+    }
+    html += `<article class="card" id="n${pad(n)}" data-cat="${it.cat}" style="--accent:var(${color})" aria-label="${esc(plain(it.title))}">
+      <div class="sheet">
+        <div class="slate"><span class="ico">${ICONS[it.cat]}</span><span class="cut">#${pad(n)}</span><span class="cat">${esc(catName)}</span><span class="tc">${tc(it.sec)}</span></div>
+        <div class="pages">${pages.join("")}</div>
+        <div class="foot"><div class="dots" aria-hidden="true">${pages.length>1?pages.map((_,j)=>`<i class="${j?"":"on"}"></i>`).join(""):""}</div>
+          <button class="share" data-share="n${pad(n)}">${shareIcon}${T.share}</button></div>
+      </div>
+    </article>`;
+  });
+  html += `<article class="card" id="end" data-cat="all" style="--accent:var(--ink)">
+    <div class="sheet">
+      <div class="slate"><span class="cut">END</span><span class="cat">${T.end}</span></div>
+      <div class="pages">
+        <section class="page"><div class="inner"><button class="appcta top" data-app><span class="ai"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span><span><b>${T.appTitle}</b><small>${T.appCta}</small></span><span class="go">›</span></button><p class="h3">${T.lineup}</p>
+          <ul class="lineup">${VIEW.map((it,i)=>`<li><button data-go="n${pad(i+1)}" style="--c:var(${CATS[it.cat][1]})"><span>CUT ${pad(i+1)}</span><span class="jp">${phraseText(plain(it.title))}</span></button></li>`).join("")}</ul>
+          <button class="hint" data-flip>${T.flipEnd}</button>
+        </div></section>
+        <section class="page"><div class="inner"><p class="h3">${T.editors}</p>
+          <ol class="rules">${rulesHtml()}</ol>
+          <p class="note jp">${phraseText(EN?EDITOR_NOTE_EN:EDITOR_NOTE)}</p></div></section>
+      </div>
+      <div class="foot"><div class="dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
+    </div>
+  </article>`;
+  feed.innerHTML = (EN && !HAS_EN ? `<p class="langnote">${T.jaOnly}</p>` : "") + html;
+}
+/* 画面の固定文言 */
+document.title = T.title;
+$("#logoText").innerHTML = T.logo;
+/* ロゴが右のボタンとぶつかるときは、切らずに文字を小さくして全部見せる */
+function fitLogo(){
+  const b=$("#logoText"); if(!b) return;
+  b.style.fontSize=""; let fs=parseFloat(getComputedStyle(b).fontSize);
+  while(b.scrollWidth>b.clientWidth+0.5 && fs>10){ fs-=0.5; b.style.fontSize=fs+"px"; }
+}
+fitLogo();
+window.addEventListener("resize",fitLogo);
+window.addEventListener("load",fitLogo);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitLogo);
+$("#tabs").setAttribute("aria-label", T.genre);
+$("#listBtn").setAttribute("aria-label", T.list);
+$("#prevBtn").setAttribute("aria-label", T.prev);
+$("#dclose").setAttribute("aria-label", T.close);
+$("#howBtn").setAttribute("aria-label", T.how);
+$("#gou").setAttribute("aria-label", T.gouLabel);
+$("#langBtn").textContent = T.langBtn;
+$("#langBtn").setAttribute("aria-label", T.langLabel);
+$("#nextLabel").textContent = T.next;
+render();
+if(EN && !HAS_EN) setTimeout(()=>toast(T.jaOnly), 600);
+
+/* ===== ジャンル ===== */
+function renderTabs(active){
+  const counts = {all:ISSUE.items.length};
+  ISSUE.items.forEach(it=>counts[it.cat]=(counts[it.cat]||0)+1);
+  const list = [["all",T.all,"--ink"],...Object.entries(CATS).map(([k,v])=>[k,v[0],v[1]])];
+  $("#tabs").innerHTML = list.filter(([k])=>counts[k]).map(([k,l,c])=>`<button data-cat="${k}" style="--dot:var(${c})" aria-pressed="${k===active}">${l}<i>${counts[k]}</i></button>`).join("");
+}
+renderTabs("all");
+
+const storyCards = () => [...feed.querySelectorAll(".card:not([hidden]):not(#end)")];
+function renderProgress(){
+  $("#progress").innerHTML = storyCards().map(c=>`<i data-id="${c.id}" style="--c:var(${CATS[c.dataset.cat][1]})"></i>`).join("");
+}
+renderProgress();
+
+$("#tabs").addEventListener("click",e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const c = b.dataset.cat;
+  renderTabs(c);
+  feed.querySelectorAll(".card").forEach(s=>{ s.hidden = !(c==="all" || s.dataset.cat===c || s.id==="end"); });
+  renderProgress();
+  feed.scrollTo({top:0});
+  current = feed.querySelector(".card:not([hidden])");
+  update();
+});
+
+/* ===== 今どこを読んでいるか ===== */
+let current = null;
+function update(){
+  if(!current) return;
+  const vs = storyCards(), atEnd = current.id==="end";
+  const idx = atEnd ? vs.length-1 : vs.indexOf(current);
+  $("#tot").textContent = vs.length;
+  $("#cur").textContent = atEnd ? "END" : idx+1;
+  $("#nextLabel").textContent = atEnd ? T.top : T.next;
+  $("#nextIcon").textContent = atEnd ? "▲" : "▼";
+  [...$("#progress").children].forEach((p,j)=>{ p.classList.toggle("on", !atEnd && j===idx); p.classList.toggle("done", atEnd || j<idx); });
+}
+function setHash(id){ try{ history.replaceState(null,"","#"+id); }catch(_){} }
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add("in"); current=e.target; update(); if(current.id!=="end") setHash(current.id); }
+  });
+},{root:feed,threshold:.55});
+feed.querySelectorAll(".card").forEach(c=>io.observe(c));
+/* 最初のカードはすぐ表示 */
+requestAnimationFrame(()=>{ const f=feed.querySelector(".card"); if(f) f.classList.add("in"); });
+
+function step(dir){
+  const all = [...feed.querySelectorAll(".card:not([hidden])")];
+  const i = all.indexOf(current);
+  let t;
+  if(dir>0) t = (current && current.id==="end") ? all[0] : all[Math.min(i+1, all.length-1)];
+  else t = all[Math.max(i-1, 0)];
+  t.scrollIntoView({behavior:"smooth"});
+}
+$("#nextBtn").addEventListener("click",()=>step(1));
+$("#prevBtn").addEventListener("click",()=>step(-1));
+
+/* ===== ページ点 ===== */
+feed.querySelectorAll(".card").forEach(card=>{
+  const p = card.querySelector(".pages"), dots = card.querySelectorAll(".dots i");
+  if(dots.length<2) return;
+  p.addEventListener("scroll",()=>{
+    const k = Math.round(p.scrollLeft / p.clientWidth);
+    dots.forEach((d,j)=>d.classList.toggle("on", j===k));
+  },{passive:true});
+});
+
+/* ===== めくる・シェア・ラインナップ・作り方 ===== */
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),1800); }
+function pageUrl(){ const u = location.href.split("#")[0]; return /^https?:/.test(u) ? u : ""; }
+document.addEventListener("click",async e=>{
+  const f = e.target.closest("[data-flip]");
+  if(f){ const p = f.closest(".pages"); p.scrollTo({left:p.scrollLeft + p.clientWidth, behavior:"smooth"}); return; }
+  const s = e.target.closest("[data-share]");
+  if(s){
+    /* 記事ごとのシェア用ページ（見出し入りのカード画像つき）を使う */
+    const SITE = "https://yodaimail-debug.github.io/anime-headline/";
+    const enShare = EN && HAS_EN;
+    const url = (ISSUE && /^\d{4}-\d{2}-\d{2}$/.test(ISSUE.date||""))
+      ? SITE+"s/"+ISSUE.date+"/"+s.dataset.share+(enShare?"-en":"")+".html"
+      : (pageUrl() ? pageUrl()+"#"+s.dataset.share : "");
+    if(!url){ toast(T.notYet); return; }
+    const title = s.closest(".card").getAttribute("aria-label");
+    try{
+      if(navigator.share){ await navigator.share({title, url}); }
+      else { await navigator.clipboard.writeText(url); toast(T.copied); }
+    }catch(_){ /* キャンセル時は何もしない */ }
+    return;
+  }
+  const g = e.target.closest("[data-go]");
+  if(g){ const t = document.getElementById(g.dataset.go); if(t) t.scrollIntoView({behavior:"smooth"}); }
+});
+$("#howBtn").addEventListener("click",()=>{
+  const end = $("#end"); end.scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>{ const p=end.querySelector(".pages"); p.scrollTo({left:p.scrollWidth,behavior:"smooth"}); },450);
+});
+
+/* ===== 一覧シート ===== */
+function openDrawer(title, html){
+  $("#dtitle").textContent = title; $("#dbody").innerHTML = html;
+  $("#dim").classList.add("on"); $("#drawer").classList.add("on");
+}
+function closeDrawer(){ $("#dim").classList.remove("on"); $("#drawer").classList.remove("on"); }
+$("#dim").addEventListener("click",closeDrawer);
+$("#dclose").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+
+/* ホーム画面に追加：アプリのように全画面で開ける。一度開いた号は電波が弱くても読める */
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; closeDrawer(); toast(T.added); });
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (navigator.standalone === true) document.documentElement.classList.add("standalone");
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-app]")) return;
+  const go = installEvt ? `<button class="installgo" id="installGo">${T.appGo}</button>` : "";
+  const steps = `<ol class="addsteps">${(isIOS?T.appIOS:T.appOther).map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  const other = `<p class="dnote">${isIOS?T.appIOSNote:T.appOtherNote}</p>`;
+  openDrawer(T.appTitle, `<p class="dlead">${T.appLead}</p>${go}${steps}${other}`);
+  const b = $("#installGo");
+  if (b) b.addEventListener("click", async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch (_) {} installEvt = null; closeDrawer(); });
+});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/anime-headline/sw.js", { scope: "/anime-headline/" }).catch(() => {}));
+}
+
+/* ラインナップ：どこからでも各ニュースへ */
+$("#listBtn").addEventListener("click",()=>{
+  const items = VIEW.map((it,i)=>{
+    const id = "n"+pad(i+1), on = current && current.id===id;
+    return `<li><button data-go="${id}" data-close class="${on?"now":""}" style="--c:var(${CATS[it.cat][1]})"><span class="n">#${pad(i+1)}</span><span class="jp">${phraseText(plain(it.title))}</span><span class="k">${esc(CATS[it.cat][0])}</span></button></li>`;
+  }).join("");
+  openDrawer(T.lineupTitle, `<ul class="dlist">${items}</ul>`);
+});
+
+/* 言語の切り替え：選んだ言語を覚えて、同じ場所のまま読み直す */
+$("#langBtn").addEventListener("click",()=>{
+  const next = EN ? "ja" : "en";
+  try{ localStorage.setItem("ahl-lang", next); }catch(_){}
+  const u = new URL(location.href); u.searchParams.set("lang", next);
+  location.replace(u.href);
+});
+
+/* バックナンバー：archive/YYYY-MM-DD.html が公開されている日だけ並べる */
+const IN_ARCHIVE = /\/archive\/[^/]*$/.test(location.pathname);
+const ROOT = IN_ARCHIVE ? "../" : "./";
+function ymd(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function jpLabel(s){ const d=new Date(s+"T12:00:00+09:00"); return EN ? `${MON[d.getMonth()]} ${d.getDate()} (${WK_EN[d.getDay()]})` : `${d.getMonth()+1}/${d.getDate()}(${"日月火水木金土"[d.getDay()]})号`; }
+async function exists(url){
+  if(!/^https?:/.test(location.href)) return false;
+  try{ const r = await fetch(url,{method:"HEAD",cache:"no-store"}); return r.ok; }catch(_){ return false; }
+}
+$("#gou").addEventListener("click",async ()=>{
+  openDrawer(T.backTitle, `<p class="dnote">${T.searching}</p>`);
+  const base = new Date(ISSUE.date+"T12:00:00+09:00");
+  const rel = T.yest;
+  const rows = [`<li><a href="${ROOT}" class="${IN_ARCHIVE?"":"now"}"><span class="n">${T.latest}</span><span>${T.readLatest}</span><span class="k">TOP</span></a></li>`];
+  const checks = [];
+  for(let k=1;k<=7;k++){
+    const d = new Date(base); d.setDate(d.getDate()-k);
+    const s = ymd(d), url = `${ROOT}archive/${s}.html`;
+    checks.push(exists(url).then(ok=> ok ? `<li><a href="${url}"><span class="n">${rel[k-1]||T.daysAgo(k)}</span><span>${jpLabel(s)}</span><span class="k">${T.read}</span></a></li>` : ""));
+  }
+  const found = (await Promise.all(checks)).filter(Boolean);
+  const note = found.length ? "" : `<p class="dnote">${T.noBack}</p>`;
+  $("#dbody").innerHTML = `<p class="dnote">${T.nowReading(jpLabel(ISSUE.date))}</p><ul class="dlist">${rows.join("")}${found.join("")}</ul>${note}`;
+});
+document.addEventListener("click",e=>{ if(e.target.closest("[data-close]")) closeDrawer(); });
+
+if(location.hash){ const t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
+</script>
+</body>
+</html>
